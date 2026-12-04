@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- KVKK GÜVENLİK KİLİDİ: Sayfanın dışarıya veri göndermesini tarayıcı seviyesinde engeller. SİLMEYİN. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Modül 4: Deepfake Ses ve Görsel Tespiti | ÜNİDES</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="ust">
+    <div class="ust-sol">
+      <div class="logolar">
+        <span class="logo">İGÜ Genç Yazılımcılar Kulübü</span>
+        <span class="logo">ÜNİDES</span>
+      </div>
+      <div class="modul-ad"><span class="modul-no">Modül 4</span> Deepfake Ses ve Görsel Tespiti</div>
+    </div>
+    <ol class="adimlar" id="adimlar">
+      <li data-adim="ses">1. Ses</li>
+      <li data-adim="gorsel">2. Görsel</li>
+      <li data-adim="sonuc">3. Sonuç</li>
+    </ol>
+    <button class="buton kucuk ikincil" id="bastanBasla" type="button">↺ Baştan başla</button>
+  </header>
+
+  <main>
+    <!-- GİRİŞ -->
+    <section class="ekran aktif" id="ekran-giris">
+      <div class="giris-kart">
+        <div class="giris-ikon" aria-hidden="true">🎧</div>
+        <h1 id="girisBaslik"></h1>
+        <div id="girisMetin"></div>
+        <p class="sure" id="girisSure"></p>
+        <button class="buton buyuk" type="button" data-git="ses-soru">Başla</button>
+      </div>
+    </section>
+
+    <!-- BÖLÜM A: SES — KARAR -->
+    <section class="ekran" id="ekran-ses-soru">
+      <h2 id="sesBaslik"></h2>
+      <p class="aciklama" id="sesAciklama"></p>
+      <div class="sohbet">
+        <div class="sohbet-ust"><span class="avatar" aria-hidden="true">👤</span><span id="sesGonderen"></span></div>
+        <div class="ikili" id="sesKartlari"></div>
+      </div>
+
+      <div class="soru-blok">
+        <h3 id="sesSoru"></h3>
+        <div class="secim-ikili" id="sesSecim"></div>
+      </div>
+      <div class="soru-blok">
+        <h3 id="sesIpucuSoru"></h3>
+        <div class="ipuclari" id="sesIpuclari"></div>
+      </div>
+      <div class="soru-blok">
+        <h3 id="sesDavranisSoru"></h3>
+        <div class="davranislar" id="sesDavranislar"></div>
+      </div>
+      <div class="alt-cubuk">
+        <span class="uyari" id="sesUyari"></span>
+        <button class="buton" type="button" id="sesKontrol">Cevaplarımı kontrol et</button>
+      </div>
+    </section>
+
+    <!-- BÖLÜM A: SES — GERİ BİLDİRİM -->
+    <section class="ekran" id="ekran-ses-geri">
+      <h2 id="sesGeriBaslik"></h2>
+      <div id="sesSonuc"></div>
+      <div class="alt-cubuk">
+        <span></span>
+        <button class="buton" type="button" data-git="gorsel-soru">Bölüm B: Fotoğraflara geç →</button>
+      </div>
+    </section>
+
+    <!-- BÖLÜM B: GÖRSEL — KARAR -->
+    <section class="ekran" id="ekran-gorsel-soru">
+      <h2 id="gorselBaslik"></h2>
+      <p class="aciklama" id="gorselAciklama"></p>
+      <div class="ikili" id="gorselKartlari"></div>
+
+      <div class="soru-blok">
+        <h3 id="gorselSoru"></h3>
+        <div class="secim-ikili" id="gorselSecim"></div>
+      </div>
+      <div class="soru-blok">
+        <h3 id="gorselIpucuSoru"></h3>
+        <div class="ipuclari" id="gorselIpuclari"></div>
+      </div>
+      <div class="alt-cubuk">
+        <span class="uyari" id="gorselUyari"></span>
+        <button class="buton" type="button" id="gorselKontrol">Cevaplarımı kontrol et</button>
+      </div>
+    </section>
+
+    <!-- BÖLÜM B: GÖRSEL — GERİ BİLDİRİM -->
+    <section class="ekran" id="ekran-gorsel-geri">
+      <h2 id="gorselGeriBaslik"></h2>
+      <div id="gorselSonuc"></div>
+      <div class="alt-cubuk">
+        <span></span>
+        <button class="buton" type="button" data-git="sonuc">Sonucu gör →</button>
+      </div>
+    </section>
+
+    <!-- SONUÇ -->
+    <section class="ekran" id="ekran-sonuc">
+      <h2 id="sonucBaslik"></h2>
+      <div id="sonucOzet"></div>
+      <div class="alt-cubuk">
+        <span class="uyari" id="sifirlamaSayac"></span>
+        <button class="buton buyuk" type="button" id="yeniGrup">Yeni grup için baştan başla</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Görsel büyütme penceresi -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lightbox-kapat" type="button" id="lightboxKapat" aria-label="Kapat">✕</button>
+    <div class="lightbox-alan" id="lightboxAlan">
+      <img id="lightboxImg" alt="">
+    </div>
+    <p class="lightbox-ipucu">Yakınlaştırmak için fotoğrafa tıklayın • Kapatmak için Esc</p>
+  </div>
+
+  <!-- Koordinat ayar kutusu (yalnızca index.html?ayar=1 ile görünür) -->
+  <div class="ayar-kutu" id="ayarKutu" hidden></div>
+
+  <footer class="kvkk">Bu ekran İGÜ Genç Yazılımcılar Kulübü ÜNİDES Projesi kapsamında eğitim simülasyonu amacıyla hazırlanmıştır. Hiçbir veriniz kaydedilmemektedir.</footer>
+
+  <script src="js/icerik.js" charset="utf-8"></script>
+  <script src="js/script.js" charset="utf-8"></script>
+</body>
+</html>
